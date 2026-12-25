@@ -7,6 +7,8 @@
 
 A QGIS workflow that compares monsoon (22 August 2026) and post-monsoon (14 November 2026) surface soil moisture in Anand and Kheda districts, using the NISAR L4 Operational Soil Moisture product.
 
+![Soil moisture change](NISAR_SM_KHEDA-ANAND/maps/Soil_Moisture_Change.png)
+
 ## Overview
 
 NISAR (NASA-ISRO Synthetic Aperture Radar) is a joint L-band and S-band radar mission. Its L4 soil moisture product gives 100 m estimates of water in the soil surface, produced by NRSC, ISRO.
@@ -19,19 +21,27 @@ This project asks:
 
 ## Workflow
 
-```mermaid
-flowchart TD
-    A[NISAR L4 soil moisture from Bhoonidhi] --> B[Clip to districts and reproject]
-    C[District boundaries] --> B
-    B --> D[Clean NoData and align grids]
-    D --> E[Change map: November - August]
-    D --> F[District means]
-    E --> G[Drier and wetter classes]
-    F --> H[Maps and statistics]
-    G --> H
 ```
-
-
+NISAR L4 soil moisture          District boundaries
+     (Bhoonidhi)                       |
+          |                            |
+          +-------------+--------------+
+                        |
+            Clip to districts, reproject
+                        |
+            Clean NoData, align grids
+                        |
+          +-------------+--------------+
+          |                            |
+     Change map                  District means
+  (November - August)                  |
+          |                            |
+ Drier / wetter classes                |
+          |                            |
+          +-------------+--------------+
+                        |
+               Maps and statistics
+```
 
 ## Key results
 
@@ -49,6 +59,14 @@ flowchart TD
 - Both districts were drier in November, with a relative fall of about 41-42% in mean soil moisture.
 - Anand was wetter on both dates and had the larger absolute drop.
 - The transition out of the monsoon is a likely explanation, but rainfall and irrigation were not analysed.
+
+Full table: [result_stats.csv](NISAR_SM_KHEDA-ANAND/results/result_stats.csv)
+
+## Maps
+
+| Monsoon: 22 August 2026 | Post-monsoon: 14 November 2026 |
+|---|---|
+| ![August](NISAR_SM_KHEDA-ANAND/maps/Soil_Moisture_22ndAug.png) | ![November](NISAR_SM_KHEDA-ANAND/maps/Soil_moisture_14thNov.png) |
 
 ## Data
 
@@ -69,9 +87,10 @@ Source data are not included in this repository.
 
 ```
 ├── README.md
-├── maps/       Exported maps
-├── qgis/       QGIS project file
-└── results/    District statistics (CSV)
+└── NISAR_SM_KHEDA-ANAND/
+    ├── maps/       Exported maps
+    ├── qgis/       QGIS project file
+    └── results/    District statistics (CSV)
 ```
 
 ## Quick start
@@ -79,7 +98,7 @@ Source data are not included in this repository.
 1. Clone or download this repository.
 2. Download the two NISAR scenes from Bhoonidhi (free registration or login may be needed) and obtain the district boundaries.
 3. Follow the processing steps above.
-4. Open the project in `qgis/` and point any missing layers to your files.
+4. Open the project in `NISAR_SM_KHEDA-ANAND/qgis/` and point any missing layers to your files.
 
 ## Conventions
 
